@@ -68,6 +68,9 @@ public final class DivinisFabric implements ModInitializer {
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> post(new PlayerEvent.PlayerLoggedOutEvent(handler.player)));
         net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
                 post(new PlayerEvent.PlayerRespawnEvent(newPlayer, alive)));
+        net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents.START_TRACKING.register((entity, player) -> {
+            if (heard(PlayerEvent.StartTracking.class)) post(new PlayerEvent.StartTracking(player, entity));
+        });
         dev.architectury.event.events.common.PlayerEvent.CRAFT_ITEM.register((player, crafted, inventory) ->
                 post(new PlayerEvent.ItemCraftedEvent(player, crafted, inventory)));
         dev.architectury.event.events.common.PlayerEvent.SMELT_ITEM.register((player, smelted) ->

@@ -24,6 +24,14 @@ public final class DivinisNet {
         registrar.playToServer(SkillPayloads.Use.TYPE, SkillPayloads.Use.CODEC, (payload, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer player) com.divinis.skill.Dash.use(player);
         }));
+        registrar.playToServer(WingsPayloads.Toggle.TYPE, WingsPayloads.Toggle.CODEC, (payload, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer player) com.divinis.skill.Wings.toggle(player);
+        }));
+        registrar.playToServer(EnchantPayloads.Enchant.TYPE, EnchantPayloads.Enchant.CODEC, (payload, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer player) {
+                com.divinis.enchanting.Enchanting.enchant(player, payload.pos(), payload.itemSlot(), payload.stoneSlot());
+            }
+        }));
         registrar.playToServer(FishingPayloads.Press.TYPE, FishingPayloads.Press.CODEC, (payload, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer player) com.divinis.fishing.FishingGame.press(player, payload.hook(), payload.hit(), payload.perfect());
         }));
@@ -65,6 +73,12 @@ public final class DivinisNet {
                     (payload, ctx) -> ctx.enqueueWork(() -> com.divinis.client.FishingFoam.receive(payload)));
             registrar.playToClient(SkillPayloads.Dash.TYPE, SkillPayloads.Dash.CODEC,
                     (payload, ctx) -> ctx.enqueueWork(() -> com.divinis.client.DashClient.receiveDash(payload.entity())));
+            registrar.playToClient(EnchantPayloads.Open.TYPE, EnchantPayloads.Open.CODEC,
+                    (payload, ctx) -> ctx.enqueueWork(() -> new com.divinis.client.gui.EnchantingScreen(payload.pos()).openGui()));
+            registrar.playToClient(EnchantPayloads.Result.TYPE, EnchantPayloads.Result.CODEC,
+                    (payload, ctx) -> ctx.enqueueWork(() -> com.divinis.client.gui.EnchantingScreen.receive(payload)));
+            registrar.playToClient(WingsPayloads.State.TYPE, WingsPayloads.State.CODEC,
+                    (payload, ctx) -> ctx.enqueueWork(() -> com.divinis.client.WingsClient.receive(payload.entity(), payload.out(), payload.instant())));
         } else {
             registrar.playToClient(CharacterPayload.TYPE, CharacterPayload.CODEC, (payload, ctx) -> {});
             registrar.playToClient(ForgeKnownPayload.TYPE, ForgeKnownPayload.CODEC, (payload, ctx) -> {});
@@ -87,6 +101,9 @@ public final class DivinisNet {
             registrar.playToClient(FishingPayloads.Caught.TYPE, FishingPayloads.Caught.CODEC, (payload, ctx) -> {});
             registrar.playToClient(FishingPayloads.Foam.TYPE, FishingPayloads.Foam.CODEC, (payload, ctx) -> {});
             registrar.playToClient(SkillPayloads.Dash.TYPE, SkillPayloads.Dash.CODEC, (payload, ctx) -> {});
+            registrar.playToClient(WingsPayloads.State.TYPE, WingsPayloads.State.CODEC, (payload, ctx) -> {});
+            registrar.playToClient(EnchantPayloads.Open.TYPE, EnchantPayloads.Open.CODEC, (payload, ctx) -> {});
+            registrar.playToClient(EnchantPayloads.Result.TYPE, EnchantPayloads.Result.CODEC, (payload, ctx) -> {});
         }
     }
 

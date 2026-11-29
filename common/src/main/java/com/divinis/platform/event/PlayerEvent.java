@@ -30,6 +30,20 @@ public abstract class PlayerEvent extends Event {
         }
     }
 
+    /** The player starts seeing an entity (it came into their view distance); the entity may not be on their client yet. */
+    public static class StartTracking extends PlayerEvent {
+        private final net.minecraft.world.entity.Entity target;
+
+        public StartTracking(Player player, net.minecraft.world.entity.Entity target) {
+            super(player);
+            this.target = target;
+        }
+
+        public net.minecraft.world.entity.Entity getTarget() {
+            return target;
+        }
+    }
+
     /** The player is back in the world after dying (or coming back from the End: endConquered). */
     public static class PlayerRespawnEvent extends PlayerEvent {
         private final boolean endConquered;

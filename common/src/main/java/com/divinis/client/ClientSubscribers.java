@@ -16,6 +16,7 @@ public final class ClientSubscribers {
             com.divinis.client.CreatorFx.class,
             com.divinis.client.CreatorFx.Setup.class,
             com.divinis.client.DashClient.class,
+            com.divinis.client.EnchantTooltip.class,
             com.divinis.client.FireFx.class,
             com.divinis.client.FishingFoam.class,
             com.divinis.client.FishingHud.class,
@@ -27,6 +28,8 @@ public final class ClientSubscribers {
             com.divinis.client.SlashFx.class,
             com.divinis.client.TargetMarker.class,
             com.divinis.client.TelegraphRenderer.class,
+            com.divinis.client.WingsClient.class,
+            com.divinis.client.WingsLayer.class,
             com.divinis.client.forge.AnvilScreenHooks.class,
     };
 

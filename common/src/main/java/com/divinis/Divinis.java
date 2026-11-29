@@ -37,6 +37,8 @@ public final class Divinis {
         com.divinis.city.CityService.register();
         com.divinis.registry.ModParticles.register(bus);
         com.divinis.registry.ModIngots.init();        // rare-metal ingots
+        com.divinis.registry.ModStones.init();        // enchanting stones
+        com.divinis.registry.ArcaneEnchantingTable.init(); // the arcane enchanting table (a block only, for now)
         com.divinis.skill.SkillBook.init();            // skill books
         com.divinis.fishing.FishingRods.init();        // fishing rods
         com.divinis.registry.ModFantasyTools.init();   // the rare metals' tools

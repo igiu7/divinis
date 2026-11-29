@@ -7,7 +7,9 @@
     "FishingHookAccessor",
     "FishingHookMixin",
     "LevelPartsMixin",
-    "ServerLevelPartsMixin"
+    "ServerLevelPartsMixin",
+    "ServerGamePacketListenerAccessor",
+    "ItemStackMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -19,6 +21,10 @@
     "CameraAccessor",
     "LevelRendererSkyMixin",
     "ParticleFreezeMixin",
-    "ClientLevelPartsMixin"
+    "ClientLevelPartsMixin",
+    "EntityRendererMixin",
+    "ItemRendererMixin",
+    "RenderTypeMixin",
+    "RenderBuffersMixin"
   ]
 }

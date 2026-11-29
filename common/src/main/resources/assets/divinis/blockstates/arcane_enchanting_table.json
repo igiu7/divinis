@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "divinis:block/arcane_enchanting_table"
+    },
+    "facing=east": {
+      "model": "divinis:block/arcane_enchanting_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "divinis:block/arcane_enchanting_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "divinis:block/arcane_enchanting_table",
+      "y": 270
+    }
+  }
+}

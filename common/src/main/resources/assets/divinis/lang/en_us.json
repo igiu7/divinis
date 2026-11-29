@@ -1,5 +1,6 @@
 {
   "key.divinis.dash_skill": "Dash",
+  "key.divinis.wings": "Flame Wings",
   "entity.divinis.guild_master": "Guild Master",
   "entity.divinis.minotaur": "Minotaur",
   "entity.divinis.arachnid": "Arachnid",
@@ -31,6 +32,10 @@
   "block.divinis.dungeon_chest": "Reward Chest",
   "item.divinis.labyrinth_crystal": "Labyrinth Monster Crystal",
   "item.divinis.blacksteel_ingot": "Blacksteel Ingot",
+  "block.divinis.arcane_enchanting_table": "Arcane Enchanting Table",
+  "item.divinis.enchanting_stone": "Enchanting Stone",
+  "item.divinis.clear_enchanting_stone": "Clear Enchanting Stone",
+  "item.divinis.astral_enchanting_stone": "Astral Enchanting Stone",
   "item.divinis.moonsilver_ingot": "Moonsilver Ingot",
   "item.divinis.crimsonite_ingot": "Crimsonite Ingot",
   "item.divinis.mithril_ingot": "Mithril Ingot",

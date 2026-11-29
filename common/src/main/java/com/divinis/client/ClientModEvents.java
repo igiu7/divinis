@@ -16,6 +16,8 @@ public final class ClientModEvents {
             new KeyMapping("key.divinis.skills", InputConstants.UNKNOWN.getValue(), "key.categories.divinis"); // unbound by default
     public static final KeyMapping DASH =
             new KeyMapping("key.divinis.dash_skill", InputConstants.UNKNOWN.getValue(), "key.categories.divinis"); // unbound (a new name, so the old Left Alt is not kept): the skill slots come later
+    public static final KeyMapping WINGS =
+            new KeyMapping("key.divinis.wings", org.lwjgl.glfw.GLFW.GLFW_KEY_R, "key.categories.divinis"); // the flame wings out / away
 
     private ClientModEvents() {}
 
@@ -23,6 +25,7 @@ public final class ClientModEvents {
     public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
         event.register(SKILLS);
         event.register(DASH);
+        event.register(WINGS);
     }
 
     @SubscribeEvent
@@ -60,6 +63,9 @@ public final class ClientModEvents {
         com.divinis.client.forge.SmeltingForgeRenderer.models().forEach(event::register);
         event.register(SkillFx.CAMP);
         event.register(SkillFx.ARROW);
+        event.register(EnchantingStones.ENCHANTING);
+        event.register(EnchantingStones.CLEAR);
+        event.register(EnchantingStones.ASTRAL);
     }
 
     @SubscribeEvent

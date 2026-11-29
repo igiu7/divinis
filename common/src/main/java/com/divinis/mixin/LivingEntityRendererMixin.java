@@ -11,7 +11,7 @@ import com.divinis.client.DashClient;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.world.entity.LivingEntity;
 
-/** The Dash roll turns the whole player (after their facing, before the model; the name tag stays upright). */
+/** The Dash roll turns the whole player, the flame wings' beats bob them and flying leans them forward (after their facing, before the model; the name tag stays upright). */
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivingEntityRendererMixin<T extends LivingEntity> {
     @Inject(method = "setupRotations", at = @At("TAIL"))
@@ -19,6 +19,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity> {
                                    CallbackInfo ci) {
         try {
             DashClient.roll(entity, pose, partialTick);
+            com.divinis.client.WingsClient.body(entity, pose);
         } catch (Throwable ignored) {
             // an animation must never crash rendering
         }

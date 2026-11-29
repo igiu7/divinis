@@ -17,6 +17,11 @@ An RPG mod for Minecraft 1.21.1, for NeoForge and Fabric.
   fountain, a cathedral, shops and halls ready for NPCs, and districts of houses. Players join and respawn there.
 - **Guild Master**: quests to take and turn in for emeralds and XP, and a quest log to follow them.
 - **Item rarity**: every item in the game gets a rarity tier.
+- **Arcane enchanting**: the Arcane Enchanting Table takes weapons, armour and tools up to +10 with three tiers of
+  enchanting stones; each level makes the item a little better, a failure takes it back two levels, and from +6 it
+  shines blue, gold or red.
+- **Flame wings**: a key (R by default) puts out wings of fire to fly with: beat them to climb or hover, glide, dive,
+  land softly.
 
 ## Requirements
 
