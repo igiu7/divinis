@@ -440,7 +440,9 @@ public final class EnchantingScreen extends ModuleScreen {
 
     /** What fits a slot from the player's inventory (items or stones), one row each, as the skill books are listed. */
     private final class Picker extends GlassModal {
-        private static final int W = 260, ROW = 28, VISIBLE = 6, FLAME_H = 30;
+        private static final int W = 260, ROW = 28, MOST = 6, FLAME_H = 30;
+        /** the rows shown at once: up to MOST, fewer when the screen is too low for them (the rest scroll) */
+        private final int visible;
         private final List<Integer> slots = new ArrayList<>();
         private final String empty;
         private final boolean items;
@@ -453,6 +455,8 @@ public final class EnchantingScreen extends ModuleScreen {
             if (player != null) {
                 for (int i = 0; i < player.getInventory().getContainerSize(); i++) if (fits.test(i)) slots.add(i);
             }
+            int room = getWindow().getGuiScaledHeight() - 16 - listY() - 8 - FLAME_H;
+            visible = Mth.clamp(room / ROW, 2, MOST);
             setSize(W, listY() + listH() + 8 + FLAME_H);
         }
 
@@ -461,7 +465,7 @@ public final class EnchantingScreen extends ModuleScreen {
         }
 
         private int listH() {
-            return Math.min(VISIBLE, Math.max(1, slots.size())) * ROW;
+            return Math.min(visible, Math.max(1, slots.size())) * ROW;
         }
 
         @Override
@@ -490,7 +494,7 @@ public final class EnchantingScreen extends ModuleScreen {
                 list.setScrollStep(ROW);
                 list.setPosAndSize(10, listY(), W - 26, listH());
                 add(list);
-                if (slots.size() > VISIBLE) {
+                if (slots.size() > visible) {
                     PanelScrollBar bar = scrollBar(this, list);
                     bar.setPosAndSize(W - 13, listY(), 3, listH());
                     add(bar);
@@ -509,6 +513,18 @@ public final class EnchantingScreen extends ModuleScreen {
                 inset(g, x + 10, y + listY(), w - 20, ROW - 3);
                 theme.drawString(g, empty, x + w / 2, y + listY() + 9, MUTED, Theme.CENTERED);
             }
+        }
+
+        /** The mouse wheel scrolls the list (anywhere over the dialog). */
+        @Override
+        public boolean mouseScrolled(double scroll) {
+            for (var w : getWidgets()) {
+                if (w instanceof Panel list && !(w instanceof PanelScrollBar) && slots.size() > visible) {
+                    list.setScrollY(Mth.clamp(list.getScrollY() - scroll * ROW, 0, Math.max(0, slots.size() * ROW - list.height)));
+                    return true;
+                }
+            }
+            return super.mouseScrolled(scroll);
         }
 
         /** One item (or stone) of the inventory: its icon, name, and what it would do. */
